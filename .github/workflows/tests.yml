@@ -1,4 +1,8 @@
-on: [push, pull_request]
+on:
+  # pull_request covers every branch with an open PR; push only the long-lived branches, so a PR push is not tested twice
+  push:
+    branches: [development, main]
+  pull_request:
 
 permissions:
   contents: read

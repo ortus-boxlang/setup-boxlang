@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+----
+
+## [1.7.0] - 2026-12-02
+
 ### Changed
 
 - `with-commandbox: true` now installs the BoxLang-native CommandBox CLI (`bx-cli`) as a module instead of the deprecated standalone binary. Listing `bx-cli` in `modules` as well installs it only once.
@@ -22,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ----
 
-## [1.5.1] - 2026-10-06
+## [1.6.0] - 2026-10-06
 
 ### Fixed
 

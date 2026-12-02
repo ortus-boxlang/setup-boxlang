@@ -12,7 +12,7 @@ Configure your BoxLang setup using these input parameters:
 
 | Input                    | Type          | Default       | Description |
 | ------------------------ | ------------- | ------------- | ----------- |
-| `boxlang-home` | string       | `${GITHUB_WORKSPACE}/.boxlang`       | Custom directory for BoxLang installation. Defaults to a writable directory in the workspace to avoid read-only filesystem issues. |
+| `boxlang-home` | string       | `${RUNNER_TEMP}/boxlang`       | Custom directory for BoxLang installation. Defaults to a writable directory in the runner temp folder, outside your checkout, so formatters, linters and `git status` never see it. |
 | `with-commandbox` | boolean       | `false`       | Installs the BoxLang-native CommandBox CLI (`bx-cli`) as a BoxLang module and exposes its `box` launcher on `PATH`. |
 | `legacy-commandbox` | boolean     | `false`       | Installs the deprecated standalone CommandBox binary (legacy behavior of `with-commandbox`). |
 | `commandbox_version` | string       | `latest`       | The legacy standalone CommandBox version to install. Only used if `legacy-commandbox` is true. |

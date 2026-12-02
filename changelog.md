@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The default `boxlang-home` is now `${RUNNER_TEMP}/boxlang` (`$env:RUNNER_TEMP\boxlang` on Windows) instead of `${GITHUB_WORKSPACE}/.boxlang`. BoxLang no longer writes its runtime, modules and generated files into the checkout, where they were picked up by formatters, linters, `git status` checks and `COPY .`. Like `actions/setup-node`, `setup-java` and `setup-python`, the action now keeps its install outside the user's source tree. Workflows that read `.boxlang` from the workspace must set `boxlang-home: ${{ github.workspace }}/.boxlang` to keep the old location.
+
 ----
 
 ## [1.7.0] - 2026-12-02

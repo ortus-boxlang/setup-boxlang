@@ -7,7 +7,7 @@ branding:
 
 inputs:
   boxlang-home:
-    description: "Custom directory for BoxLang installation (default: ${GITHUB_WORKSPACE}/.boxlang)"
+    description: "Custom directory for BoxLang installation (default: ${RUNNER_TEMP}/boxlang, outside the checkout)"
     required: false
     default: ''
   with-commandbox:
@@ -60,7 +60,7 @@ runs:
         if [[ -n "${{ inputs.boxlang-home }}" ]]; then
           BOXLANG_HOME_DIR="${{ inputs.boxlang-home }}"
         else
-          BOXLANG_HOME_DIR="${GITHUB_WORKSPACE}/.boxlang"
+          BOXLANG_HOME_DIR="${RUNNER_TEMP}/boxlang"
         fi
 
         # Create it if it doesn't exist
@@ -142,11 +142,11 @@ runs:
         TERM: xterm-256color
       run: |
         # Set BOXLANG_HOME to a writable location
-        # Use $env:GITHUB_WORKSPACE directly inside PowerShell (not ${{ env.GITHUB_WORKSPACE }})
+        # Use $env:RUNNER_TEMP directly inside PowerShell (not ${{ runner.temp }})
         if ("${{ inputs.boxlang-home }}" -ne "") {
           $BOXLANG_HOME_DIR = "${{ inputs.boxlang-home }}"
         } else {
-          $BOXLANG_HOME_DIR = "$env:GITHUB_WORKSPACE\.boxlang"
+          $BOXLANG_HOME_DIR = "$env:RUNNER_TEMP\boxlang"
         }
 
         # Create it if it doesn't exist

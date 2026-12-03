@@ -1,4 +1,13 @@
-on: [push, pull_request]
+on:
+  # pull_request covers every branch with an open PR; push only the long-lived branches, so a PR push is not tested twice
+  push:
+    branches: [development, main]
+  pull_request:
+
+# a newer push to the same branch or PR cancels the run still going for the older one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -341,7 +350,7 @@ jobs:
           $expectedHome = if ($env:EXPECTED_BOXLANG_HOME) {
             $env:EXPECTED_BOXLANG_HOME
           } else {
-            "$env:GITHUB_WORKSPACE\.boxlang"
+            "$env:RUNNER_TEMP\boxlang"
           }
           if ($env:BOXLANG_HOME -ne $expectedHome) {
             Write-Host "BOXLANG_HOME does not match the requested installation directory"
@@ -391,14 +400,14 @@ jobs:
         shell: powershell
         run: |
           Write-Host "BOXLANG_HOME: $env:BOXLANG_HOME"
-          $expected = "$env:GITHUB_WORKSPACE\.boxlang"
+          $expected = "$env:RUNNER_TEMP\boxlang"
           if ($env:BOXLANG_HOME -ne $expected) {
             Write-Host "BOXLANG_HOME is not set to the expected default value"
             Write-Host "Expected: $expected"
             Write-Host "Got: $env:BOXLANG_HOME"
             exit 1
           }
-          Write-Host "BOXLANG_HOME is correctly set to workspace"
+          Write-Host "BOXLANG_HOME is correctly set to the runner temp folder"
 
   test_windows_custom_home:
     runs-on: windows-latest
@@ -512,26 +521,26 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v7
 
-      - name: Run without custom boxlang-home (should default to workspace)
+      - name: Run without custom boxlang-home (should default to the runner temp folder)
         uses: ./
 
       - name: Verify BoxLang installation
         run: boxlang --version
 
-      - name: Verify BOXLANG_HOME is set to workspace
+      - name: Verify BOXLANG_HOME is set to the runner temp folder
         run: |
           echo "BOXLANG_HOME: $BOXLANG_HOME"
-          echo "GITHUB_WORKSPACE: $GITHUB_WORKSPACE"
-          if [[ "$BOXLANG_HOME" != "$GITHUB_WORKSPACE/.boxlang" ]]; then
+          echo "RUNNER_TEMP: $RUNNER_TEMP"
+          if [[ "$BOXLANG_HOME" != "$RUNNER_TEMP/boxlang" ]]; then
             echo "BOXLANG_HOME is not set to the expected default value"
             exit 1
           fi
-          echo "BOXLANG_HOME is correctly set to workspace"
+          echo "BOXLANG_HOME is correctly set to the runner temp folder"
 
       - name: Verify default installation directory exists
         run: |
-          if [[ ! -d "$GITHUB_WORKSPACE/.boxlang" ]]; then
+          if [[ ! -d "$RUNNER_TEMP/boxlang" ]]; then
             echo "Default BoxLang home directory does not exist"
             exit 1
           fi
-          echo "Default BoxLang home directory exists in workspace"
+          echo "Default BoxLang home directory exists in the runner temp folder"

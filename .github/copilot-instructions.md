@@ -15,7 +15,7 @@ Welcome to the `setup-boxlang` GitHub Action codebase! This project provides a c
 ## Critical Workflows
 - **Installation:**
   - Downloads and runs `install-boxlang.sh` from Ortus Solutions.
-  - Installs BoxLang to `$HOME/.boxlang` and exposes `BOXLANG_HOME`.
+  - Installs BoxLang to `${RUNNER_TEMP}/boxlang` by default (the `boxlang-home` input overrides it) and exposes `BOXLANG_HOME`.
   - Verifies installation with `boxlang --version`.
 - **Module Installation:**
   - If `modules` input is provided, runs `install-bx-module` for each module.
